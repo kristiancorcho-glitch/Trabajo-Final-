@@ -54,13 +54,6 @@ def _crear_validador_seleccion(opciones, validador, nombre_campo):
     return validar_seleccion
 
 
-def _mostrar_opciones(opciones):
-    """Imprime opciones numeradas para facilitar la captura."""
-    return ", ".join(
-        f"{indice}. {opcion}" for indice, opcion in enumerate(opciones, start=1)
-    )
-
-
 def capturar_datos_pqrs():
     """Captura los datos de la solicitud, sus fechas y su contexto."""
     print("\nINFORMACIÓN DE LA PQRS")
@@ -94,15 +87,25 @@ def capturar_datos_pqrs():
     descripcion_detallada = pedir_dato(
         "Descripción detallada de la solicitud: ", validar_descripcion
     )
+    print("\nTipos de mascota:")
+    for indice, mascota in enumerate(TIPOS_MASCOTA, start=1):
+        print(f"{indice}. {mascota}")
     tipo_mascota = pedir_dato(
-        f"Tipo de mascota ({_mostrar_opciones(TIPOS_MASCOTA)}): ",
+        "Favor seleccione el número del tipo de mascota: ",
         _crear_validador_seleccion(
             TIPOS_MASCOTA, validar_tipo_mascota, "el tipo de mascota"
         ),
     )
+    print("\nCampus relacionado:")
+    for indice, campus in enumerate(CAMPUS, start=1):
+        print(f"{indice}. {campus}")
     campus_relacionado = pedir_dato(
-        f"Campus relacionado ({_mostrar_opciones(CAMPUS)}): ",
-        _crear_validador_seleccion(CAMPUS, validar_campus, "el campus"),
+        "Favor seleccione el número del campus: ",
+        _crear_validador_seleccion(
+            CAMPUS,
+            validar_campus,
+            "el campus",
+        ),
     )
 
     return {
