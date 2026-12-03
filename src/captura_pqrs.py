@@ -83,6 +83,7 @@ def capturar_datos_pqrs():
         "Puede consultar los servicios del Hospital Veterinario de la UdeA en:\n"
         "https://www.udea.edu.co/wps/portal/udea/web/inicio/unidades-academicas/"
         "ciencias-agrarias/hospital-veterinario/servicios"
+        "john.davila@udea.edu.co"
     )
     descripcion_detallada = pedir_dato(
         "Descripción detallada de la solicitud: ", validar_descripcion
